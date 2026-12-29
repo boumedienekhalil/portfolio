@@ -29,11 +29,13 @@ export interface Content {
   work: { title: string; lead: string; projects: Project[]; otherTitle: string; others: { name: string; text: string; stack: string }[] };
   experience: { title: string; stops: Stop[] };
   skills: { title: string; rows: { name: string; items: string }[] };
-  contact: { title: string; text: string; copy: string; copied: string; cv: string };
+  contact: { title: string; text: string; gmail: string; copy: string; copied: string; cv: string };
   footer: { note: string; top: string };
 }
 
 export const EMAIL = 'k.boumediene93@gmail.com';
+// Opens a new message in the browser, for visitors who have no mail application.
+export const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
 export const LINKEDIN = 'https://www.linkedin.com/in/dev-boumediene-khalil/';
 export const GITHUB = 'https://github.com/boumedienekhalil';
 
@@ -151,6 +153,7 @@ export const CONTENT: Record<Lang, Content> = {
     contact: {
       title: 'Have a project or a role in mind?',
       text: 'Write to me directly. I read every message.',
+      gmail: 'Write with Gmail',
       copy: 'Copy address',
       copied: 'Address copied',
       cv: 'Download my resume'
@@ -265,6 +268,7 @@ export const CONTENT: Record<Lang, Content> = {
     contact: {
       title: 'Un projet ou un poste à me proposer ?',
       text: 'Écrivez-moi directement. Je lis tous les messages.',
+      gmail: 'Écrire avec Gmail',
       copy: 'Copier l’adresse',
       copied: 'Adresse copiée',
       cv: 'Télécharger mon CV'

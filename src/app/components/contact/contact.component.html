@@ -3,9 +3,10 @@
   <div class="sign sign-contact">
     <h2>{{ t.title }}</h2>
     <p class="intro">{{ t.text }}</p>
-    <p class="email"><a [href]="'mailto:' + email">{{ email }}</a></p>
+    <p class="email"><a [href]="'mailto:' + email" (click)="copyEmail()">{{ email }}</a></p>
     <div class="actions">
-      <button type="button" class="btn btn-yellow" (click)="copyEmail()">
+      <a class="btn btn-yellow" [href]="gmail" target="_blank" rel="noopener">{{ t.gmail }}</a>
+      <button type="button" class="btn btn-line" (click)="copyEmail()">
         <span aria-live="polite">{{ copied() ? t.copied : t.copy }}</span>
       </button>
       <a class="btn btn-line" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
-import { EMAIL, GITHUB, LINKEDIN } from '../../content/content';
+import { EMAIL, GITHUB, GMAIL_COMPOSE, LINKEDIN } from '../../content/content';
 
 @Component({
   selector: 'app-contact',
@@ -9,6 +9,7 @@ import { EMAIL, GITHUB, LINKEDIN } from '../../content/content';
 export class ContactComponent {
   protected readonly language = inject(LanguageService);
   protected readonly email = EMAIL;
+  protected readonly gmail = GMAIL_COMPOSE;
   protected readonly linkedin = LINKEDIN;
   protected readonly github = GITHUB;
   protected readonly copied = signal(false);

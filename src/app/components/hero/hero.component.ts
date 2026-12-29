@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
-import { EMAIL } from '../../content/content';
 import { RoadSceneComponent } from '../road-scene/road-scene.component';
 
 @Component({
@@ -10,6 +9,5 @@ import { RoadSceneComponent } from '../road-scene/road-scene.component';
 })
 export class HeroComponent {
   protected readonly language = inject(LanguageService);
-  protected readonly email = EMAIL;
   protected readonly paused = signal(false);
 }
