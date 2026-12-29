@@ -1,0 +1,30 @@
+<section id="top" class="hero" [class.paused]="paused()">
+  @let t = language.text().hero;
+  <app-road-scene />
+  <div class="wrap">
+    <div class="gantry">
+      <div class="sign">
+        <h1>Khalil Boumediene</h1>
+        <div class="sign-text">
+          <p class="role">{{ t.role }}</p>
+          <p class="intro">{{ t.intro }}</p>
+          <div class="actions">
+            <a class="btn btn-yellow" [href]="language.cv()" target="_blank" rel="noopener">{{ t.cv }}</a>
+            <a class="btn btn-line" [href]="'mailto:' + email">{{ t.email }}</a>
+          </div>
+          <p class="availability">{{ t.availability }}</p>
+        </div>
+        <img class="portrait" src="assets/images/img1.png" width="600" height="600" [alt]="t.photoAlt" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+  <button type="button" class="pause" (click)="paused.set(!paused())" [attr.aria-label]="paused() ? t.play : t.pause">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      @if (paused()) {
+        <path d="M7 4l13 8-13 8z" fill="currentColor"/>
+      } @else {
+        <path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>
+      }
+    </svg>
+  </button>
+</section>

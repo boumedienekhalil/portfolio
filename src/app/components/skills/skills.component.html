@@ -1,0 +1,12 @@
+<section id="skills" class="wrap section">
+  @let t = language.text().skills;
+  <h2>{{ t.title }}</h2>
+  <dl class="skills">
+    @for (row of t.rows; track $index) {
+      <div>
+        <dt>{{ row.name }}</dt>
+        <dd>{{ row.items }}</dd>
+      </div>
+    }
+  </dl>
+</section>

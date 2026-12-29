@@ -1,0 +1,27 @@
+<section id="experience" class="band">
+  @let t = language.text().experience;
+  <div class="wrap section">
+    <h2>{{ t.title }}</h2>
+    <div class="road-wrap">
+    <svg class="road-truck" viewBox="0 0 30 64" width="30" height="64" aria-hidden="true"><rect x="1" y="1" width="28" height="42" rx="3" fill="#fff"/><path d="M1 34h28v5H1z" fill="#ffc629"/><rect x="3" y="46" width="24" height="17" rx="5" fill="#ffc629"/><path d="M6 54h18l-2 5H8z" fill="#17322b"/></svg>
+    <ol class="road">
+      @for (stop of t.stops; track $index) {
+        <li>
+          <p class="period">{{ stop.period }}</p>
+          <div>
+            <h3>{{ stop.title }}</h3>
+            <p class="context">{{ stop.place }}</p>
+            @if (stop.points.length) {
+              <ul class="points">
+                @for (point of stop.points; track $index) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+    </div>
+  </div>
+</section>

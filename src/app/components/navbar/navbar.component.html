@@ -1,0 +1,21 @@
+<header class="topbar" (keydown.escape)="menuOpen.set(false)">
+  @let t = language.text().nav;
+  <div class="wrap topbar-row">
+    <a class="brand" href="#top">Khalil Boumediene</a>
+    <nav id="site-nav" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
+      <a href="#work">{{ t.work }}</a>
+      <a href="#experience">{{ t.experience }}</a>
+      <a href="#skills">{{ t.skills }}</a>
+      <a href="#contact">{{ t.contact }}</a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="tool" (click)="language.toggle()" [attr.aria-label]="t.language" [attr.lang]="language.lang() === 'en' ? 'fr' : 'en'">
+        {{ language.lang() === 'en' ? 'FR' : 'EN' }}
+      </button>
+      <button type="button" class="tool" (click)="theme.toggleTheme()" [attr.aria-label]="t.theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="tool menu-btn" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="site-nav">{{ t.menu }}</button>
+    </div>
+  </div>
+</header>

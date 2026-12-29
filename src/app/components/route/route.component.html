@@ -1,0 +1,14 @@
+<div class="route" [style.--pos]="position()" [class.backwards]="backwards()">
+  <ol [attr.aria-label]="label()">
+    @for (step of steps(); track $index) {
+      <li [class.passed]="$index <= active()">
+        <button type="button" (click)="goTo($index)" [attr.aria-pressed]="$index === active()">{{ step.name }}</button>
+      </li>
+    }
+  </ol>
+  <div class="route-track" aria-hidden="true">
+    <svg class="van van-side" viewBox="0 0 74 36" width="74" height="36"><rect x="1" y="2" width="46" height="24" rx="3" fill="#fff"/><path d="M1 18h46v4H1z" fill="#075b43"/><path d="M50 8h12l9 10v8H50z" fill="#ffc629"/><path d="M54 11h7l5 7H54z" fill="#17322b"/><g fill="#101614" stroke="#fff" stroke-width="2.5"><circle cx="13" cy="28" r="5.5"/><circle cx="36" cy="28" r="5.5"/><circle cx="60" cy="28" r="5.5"/></g></svg>
+    <svg class="van van-top" viewBox="0 0 30 64" width="30" height="64"><rect x="1" y="1" width="28" height="42" rx="3" fill="#fff"/><path d="M1 34h28v5H1z" fill="#ffc629"/><rect x="3" y="46" width="24" height="17" rx="5" fill="#ffc629"/><path d="M6 54h18l-2 5H8z" fill="#17322b"/></svg>
+  </div>
+</div>
+<p class="route-text"><strong>{{ steps()[active()].name }}</strong> {{ steps()[active()].text }}</p>

@@ -1,0 +1,40 @@
+<section id="work" class="wrap section">
+  @let t = language.text().work;
+  <h2>{{ t.title }}</h2>
+  <p class="lead">{{ t.lead }}</p>
+
+  @for (project of t.projects; track $index) {
+    <article class="project">
+      <app-route [steps]="project.route" [label]="project.routeLabel" />
+      <div class="project-body">
+        <div>
+          <h3>{{ project.name }}</h3>
+          <p class="context">{{ project.context }}</p>
+          <p class="summary">{{ project.summary }}</p>
+        </div>
+        <div>
+          <ul class="points">
+            @for (point of project.points; track $index) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <p class="stack">{{ project.stack }}</p>
+        </div>
+      </div>
+      @if (project.demo) {
+        <app-till />
+      }
+    </article>
+  }
+
+  <h3 class="other-title">{{ t.otherTitle }}</h3>
+  <ul class="others">
+    @for (item of t.others; track $index) {
+      <li>
+        <h4>{{ item.name }}</h4>
+        <p>{{ item.text }}</p>
+        <p class="stack">{{ item.stack }}</p>
+      </li>
+    }
+  </ul>
+</section>

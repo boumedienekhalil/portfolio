@@ -1,0 +1,61 @@
+<div class="till" [attr.lang]="lang()" [attr.dir]="lang() === 'ar' ? 'rtl' : 'ltr'">
+  @let t = text();
+  <div class="till-head">
+    <div>
+      <h4>{{ t.title }}</h4>
+      <p>{{ t.intro }}</p>
+    </div>
+    <div class="till-langs" role="group" [attr.aria-label]="t.language">
+      @for (language of languages; track language.code) {
+        <button type="button" [attr.lang]="language.code" [attr.aria-pressed]="lang() === language.code" (click)="lang.set(language.code)">{{ language.label }}</button>
+      }
+    </div>
+  </div>
+
+  <div class="till-body">
+    <ul class="shelf" [attr.aria-label]="t.articles">
+      @for (article of articles; track article.id) {
+        <li>
+          <button type="button" (click)="add(article)" [disabled]="left(article) < 1">
+            <svg viewBox="0 0 52 18" width="78" height="27" aria-hidden="true"><path [attr.d]="bars(article.code)" fill="currentColor"/></svg>
+            <span class="article-name">{{ article.name[lang()] }}</span>
+            <span class="article-price">{{ amount(article.price) }}</span>
+            <span class="article-stock">{{ left(article) < 1 ? t.soldOut : t.stock + ' ' + left(article) }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="ticket" [class.is-paid]="paid()">
+      <p class="ticket-head">
+        <strong>{{ paid() ? t.invoice : t.ticket }}</strong>
+        <span dir="ltr">{{ invoice() }}</span>
+      </p>
+      @if (lines().length) {
+        <ul class="ticket-lines">
+          @for (line of lines(); track line.article.id) {
+            <li>
+              <span class="line-name"><b dir="ltr">{{ line.quantity }} ×</b> {{ line.article.name[lang()] }}</span>
+              <span>{{ amount(line.article.price * line.quantity) }}</span>
+              @if (!paid()) {
+                <button type="button" (click)="remove(line.article)" [attr.aria-label]="t.remove + ' ' + line.article.name[lang()]">×</button>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="ticket-empty">{{ t.empty }}</p>
+      }
+      <div class="ticket-total" aria-live="polite">
+        <p><strong>{{ t.total }}</strong> <strong>{{ amount(total()) }}</strong></p>
+        <p class="ticket-vat"><span>{{ t.vat }}</span> <span>{{ amount(vat()) }}</span></p>
+      </div>
+      @if (paid()) {
+        <span class="stamp">{{ t.paid }}</span>
+        <button type="button" class="btn btn-dark" (click)="next()">{{ t.next }}</button>
+      } @else {
+        <button type="button" class="btn btn-yellow" (click)="pay()" [disabled]="!lines().length">{{ t.pay }}</button>
+      }
+    </div>
+  </div>
+</div>

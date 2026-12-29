@@ -1,0 +1,16 @@
+<section id="contact" class="wrap contact">
+  @let t = language.text().contact;
+  <div class="sign sign-contact">
+    <h2>{{ t.title }}</h2>
+    <p class="intro">{{ t.text }}</p>
+    <p class="email"><a [href]="'mailto:' + email">{{ email }}</a></p>
+    <div class="actions">
+      <button type="button" class="btn btn-yellow" (click)="copyEmail()">
+        <span aria-live="polite">{{ copied() ? t.copied : t.copy }}</span>
+      </button>
+      <a class="btn btn-line" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-line" [href]="github" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-line" [href]="language.cv()" target="_blank" rel="noopener">{{ t.cv }}</a>
+    </div>
+  </div>
+</section>
