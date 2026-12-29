@@ -405,7 +405,8 @@ h3 {
 .ticket .btn { justify-content: center; }
 .btn:disabled { opacity: 0.45; }
 .btn-dark { background: #17211d; color: #fff; }
-.stamp { position: absolute; top: 58%; left: 50%; padding: 4px 18px 0; border: 5px solid #b3261e; border-radius: 10px; color: #b3261e; font-size: 2.125rem; font-weight: 800; translate: -50% -50%; rotate: -13deg; pointer-events: none; }
+.stamp { position: absolute; top: 58%; inset-inline-start: 38%; padding: 4px 18px 0; border: 5px solid #b3261e; border-radius: 10px; color: #b3261e; font-size: 2.125rem; font-weight: 800; translate: -50% -50%; rotate: -13deg; pointer-events: none; }
+[dir='rtl'] .stamp { translate: 50% -50%; }
 
 .project-body { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; margin-top: 32px; }
 .summary { max-width: 38ch; margin-top: 18px; font-size: 1.25rem; line-height: 1.5; }
